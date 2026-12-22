@@ -4,7 +4,7 @@
 <meta name="claude:search" content="精神保健福祉士の国家試験（専門科目）に出る48人の人物を、名前やキーワードで検索し、歌の動画・生涯と試験のポイント・過去問で覚える学習アプリ。14年分（第15〜28回）の出題傾向の表もある。赤と黄色の曲目リスト風の画面。人物一覧、人物図鑑、人物の歌、過去問演習。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;900&display=swap">
 <style>
-:root{color-scheme:only light;--bg:light-dark(#fff,#17090d);--ink:light-dark(#1d0f13,#fbeef0);--sub:light-dark(#6b5359,#c9aab1);--line:light-dark(#ecd9dd,#46232c);--soft:light-dark(#fdf0f2,#2a1118);--red:#d3143f;--redt:light-dark(#c01038,#ff8098);--yel:#ffe11a;--ok:light-dark(#0b6b4f,#6fdcb4)}
+:root{color-scheme:only light;--bg:#fff;--ink:#14201a;--sub:#4d6055;--line:#cfe5d5;--soft:#edf8ef;--red:#006b30;--redt:#006b30;--grn:#00a650;--lt:#80d18f;--yel:#ffe11a;--ok:#0b6b4f}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.65 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Yu Gothic UI",sans-serif;overflow-x:clip}
 button,input{font:inherit;color:inherit}button{cursor:pointer}
@@ -14,19 +14,19 @@ h1,h2,h3{line-height:1.2;margin:0;font-weight:900}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
-header{background:var(--red);color:#fff}
+header{background:var(--lt);color:var(--ink)}header .cat{color:var(--ink)}header .cat b{background:var(--red);color:#fff}
 header .w{padding-block:18px;display:grid;gap:12px}
 h1{font-size:clamp(20px,3.6vw,28px)}
 .cat{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;color:var(--yel);font-size:clamp(32px,6.4vw,54px);line-height:1.15;margin-bottom:8px}
-.cat b{background:var(--yel);color:#1d0f13;border-radius:10px;padding:2px 14px 4px;font-size:.72em}
+.cat b{background:var(--yel);color:#14201a;border-radius:10px;padding:2px 14px 4px;font-size:.72em}
 .hd .cat{font-size:19px;font-weight:900;margin:0 0 10px}@media(min-width:900px){.hd .cat{display:none}}
 .bar{display:flex;gap:10px;flex-wrap:wrap}
-#q{flex:1 1 140px;min-height:52px;border:0;border-radius:12px;padding:0 16px;font-size:18px;background:#fff;color:#1d0f13}
-#q::placeholder{color:#6b5359}
-.big{min-height:52px;border:0;border-radius:12px;background:var(--yel);color:#1d0f13;font-weight:900;padding:0 20px}
+#q{flex:1 1 140px;min-height:52px;border:0;border-radius:12px;padding:0 16px;font-size:18px;background:#fff;color:#14201a}
+#q::placeholder{color:#4d6055}
+.big{min-height:52px;border:0;border-radius:12px;background:var(--red);color:#fff;font-weight:900;padding:0 20px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0}
 .chips button{flex:none;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--line);background:none;font-weight:700}
-.chips [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips [aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red)}
 </style>
 <header><div class="w"><h1><span class="cat">精神保健福祉士<b>専門科目</b></span>歌で覚える！人物シリーズ</h1>
 <div class="bar"><button class="big" id="trd">14年の出題傾向</button><input id="q" type="search" placeholder="名前・キーワードで検索（例：ぴねる、治療共同体）" aria-label="人物を検索"></div></div></header>
@@ -35,21 +35,21 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-bottom:48
 #list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
 #list button{width:100%;display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;gap:2px 12px;align-items:center;text-align:left;padding:11px 8px;border:0;border-bottom:1px solid var(--line);background:none}
 #list button:hover{background:var(--soft)}
-#list [aria-current=true]{background:var(--yel);color:#1d0f13}#list [aria-current=true] :is(.k,.n,.c){color:#1d0f13}
+#list [aria-current=true]{background:var(--yel);color:#14201a}#list [aria-current=true] :is(.k,.n,.c){color:#14201a}
 .n{color:var(--sub);font-size:14px;font-variant-numeric:tabular-nums}.nm{font-weight:900;font-size:18px;line-height:1.3}
 .k{grid-column:2;color:var(--sub);font-size:14px;line-height:1.45}
 .c{grid-column:4;grid-row:1/4;font-size:13px;color:var(--sub);text-align:right;display:grid;justify-items:end;gap:3px}
-.pl{width:36px;height:36px;border-radius:50%;background:var(--red);display:grid;place-items:center}.pl svg{width:16px;fill:#fff}
+.pl{width:36px;height:36px;border-radius:50%;background:var(--grn);display:grid;place-items:center}.pl svg{width:16px;fill:#fff}
 .pl.no{background:none;border:2px dashed var(--line)}.pl.no svg{fill:var(--sub)}
-#board{border:3px solid #f2a7b5;background:light-dark(#fff5f7,#2a1118);border-radius:16px;padding:14px 18px;margin:0 0 22px}.bh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px}.bh h2{font-size:20px}.bh p{margin:0}.big2{font-weight:900;font-size:20px}.big2 b{font-size:40px;line-height:1;color:var(--redt);font-variant-numeric:tabular-nums}.bq{color:var(--sub);font-weight:700}
-.ptl{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:5px;margin:10px 0}.ptl button{padding:0;min-width:0;min-height:0;cursor:pointer;aspect-ratio:1;line-height:1;overflow:visible;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:clamp(11px,1.1vw,14px);font-weight:700;color:var(--sub);background:var(--bg)}.ptl button:hover{background:var(--yel);color:#1d0f13}.ptl [aria-current=true]{outline:3px solid var(--red);outline-offset:1px}.ptl .half{border-color:var(--red);color:var(--redt)}.ptl .on,.ptl .on:hover{border:0;background:none;outline:0}.ptl button:focus-visible{outline:3px solid #0b57d0;outline-offset:1px}.ptl svg{width:118%;height:118%;margin:-9%}
+#board{border:3px solid var(--lt);background:#f3fbf4;border-radius:16px;padding:14px 18px;margin:0 0 22px}.bh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px}.bh h2{font-size:20px}.bh p{margin:0}.big2{font-weight:900;font-size:20px}.big2 b{font-size:40px;line-height:1;color:var(--redt);font-variant-numeric:tabular-nums}.bq{color:var(--sub);font-weight:700}
+.ptl{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:5px;margin:10px 0}.ptl button{padding:0;min-width:0;min-height:0;cursor:pointer;aspect-ratio:1;line-height:1;overflow:visible;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:clamp(11px,1.1vw,14px);font-weight:700;color:var(--sub);background:var(--bg)}.ptl button:hover{background:var(--yel);color:#14201a}.ptl [aria-current=true]{outline:3px solid var(--red);outline-offset:1px}.ptl .half{border-color:var(--grn);color:var(--redt)}.ptl .on,.ptl .on:hover{border:0;background:none;outline:0}.ptl button:focus-visible{outline:3px solid #0b57d0;outline-offset:1px}.ptl svg{width:118%;height:118%;margin:-9%}
 .lt{margin:0;color:var(--sub);font-size:15px}.lms{margin:0;font-weight:700}.lms b,.cl b{display:inline-block;margin-right:10px;padding:0 14px;border-radius:20px;background:#b34700;color:#fff}.lms.ok2 b{background:#0b6b4f}
 #rst{border:0;background:none;color:var(--sub);text-decoration:underline;font-size:14px;min-height:44px;padding:0}
 @media(max-width:899px){.ptl{grid-template-columns:repeat(12,minmax(0,1fr))}}@media(max-width:600px){.ptl{grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}.ptl button{font-size:15px}}@media(max-width:700px){#board{padding:12px 14px}}
-#list .g{grid-column:2;font-size:13px;font-weight:700;color:var(--sub);display:flex;align-items:center;gap:8px}.g i{flex:0 1 90px;height:7px;border-radius:4px;background:var(--line);overflow:hidden}.g u{display:block;height:100%;background:var(--red)}#list .g.on{color:var(--redt)}#list [aria-current=true] .g{color:#1d0f13}
+#list .g{grid-column:2;font-size:13px;font-weight:700;color:var(--sub);display:flex;align-items:center;gap:8px}.g i{flex:0 1 90px;height:7px;border-radius:4px;background:var(--line);overflow:hidden}.g u{display:block;height:100%;background:var(--grn)}#list .g.on{color:var(--redt)}#list [aria-current=true] .g{color:#14201a}
 #list .st{grid-column:3;grid-row:1/4;width:72px;height:72px;margin:-4px 0}.st svg{display:block;width:100%;height:100%}
 .pgw{margin:0 0 14px}.pg{margin:0;background:var(--soft);border-radius:10px;padding:10px 14px}.pg b{margin-right:12px}.cl{display:flex;align-items:center;gap:14px;background:var(--soft);border-radius:14px;padding:10px 16px}.cl svg{width:96px;height:96px;flex:none}.cl p{margin:0;font-weight:700}.cl b{background:#0b6b4f}
-.tl{width:100%;min-height:50px;border:0;border-radius:25px;background:var(--yel);color:#1d0f13;font-weight:900}@media(min-width:900px){.tl{display:none}}
+.tl{width:100%;min-height:50px;border:0;border-radius:25px;background:var(--yel);color:#14201a;font-weight:900}@media(min-width:900px){.tl{display:none}}
 #cnt{margin:0 0 6px;color:var(--sub);font-size:14px}
 @media(min-width:900px){main{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}#pane{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;border-radius:16px}#back{display:none}}
 @media(max-width:899px){body.open #lp,body.open .chips,body.open #board,body.open header,body:not(.open) #pane{display:none}main{gap:0}body.open #pane{margin-inline:-16px}}
@@ -62,16 +62,16 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-bottom:48
 .hd{background:var(--red);color:#fff;padding:18px 20px 20px}
 .hd h2{color:var(--yel);font-size:clamp(28px,5vw,44px);overflow-wrap:anywhere}.hd p{margin:4px 0 0}.hd .kw{font-size:19px;font-weight:700;margin-top:10px}
 #back{min-height:44px;border:2px solid #fff;border-radius:22px;background:none;color:#fff;padding:0 18px;margin-bottom:14px;font-weight:700}
-.vid{background:#1d0f13;color:#fff;display:grid;place-items:center;text-align:center;aspect-ratio:16/9}
+.vid{background:#14201a;color:#fff;display:grid;place-items:center;text-align:center;aspect-ratio:16/9}
 .vid iframe{width:100%;height:100%;border:0;display:block}.vid.tall{aspect-ratio:auto;height:min(75vh,640px)}
 .vid a,.vid span.x{display:grid;gap:10px;justify-items:center;padding:16px;color:#fff;text-decoration:none;font-weight:700}
-.vid i{width:84px;height:84px;border-radius:50%;background:var(--yel);display:grid;place-items:center}.vid i svg{width:36px;fill:#1d0f13}
+.vid i{width:84px;height:84px;border-radius:50%;background:var(--yel);display:grid;place-items:center}.vid i svg{width:36px;fill:#14201a}
 .vid small{font-weight:500;font-size:14px}
 .bd{padding:22px 20px;border:1px solid var(--line);border-top:0;border-radius:0 0 16px 16px}
 .bd h3{font-size:21px;margin:30px 0 10px}.bd h3:first-child{margin-top:0}
 .bd ul{margin:0;padding-left:1.3em}.bd li{margin:7px 0}
 .ex{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center;font-size:13px;margin:0}
-.ex div{background:var(--soft);border-radius:8px;padding:6px 2px}.ex dt{color:var(--sub)}.ex dd{margin:0;font-weight:900;font-size:15px;line-height:1.35}.ex .on{background:var(--yel)}.ex .on *{color:#1d0f13}
+.ex div{background:var(--soft);border-radius:8px;padding:6px 2px}.ex dt{color:var(--sub)}.ex dd{margin:0;font-weight:900;font-size:15px;line-height:1.35}.ex .on{background:var(--yel)}.ex .on *{color:#14201a}
 .tr{border-collapse:collapse;width:100%;table-layout:fixed;font-size:14px}.tr th,.tr td{padding:0;height:34px;border-bottom:1px solid var(--line);text-align:center;font-weight:500}
 .tr th:first-child{width:34%;text-align:left}.tr thead th,.tr tfoot :is(th,td){font-weight:900;font-size:13px}.tr :is(th,td):last-child{width:9%;font-weight:900}
 .tr button{border:0;background:none;padding:0;min-height:34px;font-weight:700;text-align:left;color:var(--redt);line-height:1.2}
@@ -81,17 +81,17 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-bottom:48
 .jp{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}.jp button{flex:1 1 auto;min-height:46px;border:2px solid var(--red);border-radius:23px;background:none;color:var(--redt);font-weight:900;padding:0 14px}.jp button:hover{background:var(--soft)}
 .bd .lf{list-style:none;margin:0;padding:0}.bd .lf li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:0 14px;margin:0;padding:10px 0;border-bottom:1px solid var(--line)}.lf b{font-weight:900;font-variant-numeric:tabular-nums}.lf .im b{color:var(--redt)}
 .lf i{display:inline-block;font-style:normal;font-weight:900;font-size:13px;line-height:1.5;background:var(--red);color:#fff;border-radius:6px;padding:0 8px;margin-right:8px;vertical-align:1px}
-mark{background:var(--yel);color:#1d0f13;font-weight:700;padding:0 .15em;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+mark{background:var(--yel);color:#14201a;font-weight:700;padding:0 .15em;border-radius:3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .pt{border:3px solid var(--red);border-radius:14px;margin:30px 0 14px;padding:0 18px 14px}.bd .pt h3:first-child{background:var(--red);color:var(--yel);margin:0 -18px 16px;padding:10px 18px 12px;font-size:23px;border-radius:10px 10px 0 0}.pt h4{font-size:18px;font-weight:900;margin:20px 0 6px;line-height:1.4}
 .pt ol.ls{list-style:none;padding:0;counter-reset:n}.pt ol.ls li{counter-increment:n;position:relative;padding-left:40px;min-height:28px}.pt ol.ls li::before{content:counter(n);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:900;font-size:15px}.pt ol{margin:0}
 #s1,#s2,#s3{scroll-margin-top:12px}@media(max-width:600px){.bd .lf li{grid-template-columns:minmax(0,1fr);gap:0}.pt{padding-inline:14px}.bd .pt h3:first-child{margin-inline:-14px;padding-inline:14px}}
-.bk{min-height:48px;border:0;border-radius:24px;background:var(--yel);color:#1d0f13;font-weight:900;padding:0 22px}.hd .bk{margin-bottom:14px}.ft{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.q{border-top:2px solid var(--line);padding:16px 0}.q{position:relative}.mk{position:absolute;inset:0;margin:auto;width:min(92%,440px);height:min(92%,440px);pointer-events:none;fill:none;stroke-width:9;stroke-linecap:round;animation:mk .3s ease-out}.maru{stroke:light-dark(#ff5c93,#ff7fab);opacity:.34}.batsu{stroke:light-dark(#3d9be9,#6db8f7);opacity:.32}@keyframes mk{from{opacity:0;transform:scale(1.15)}}
-.res .good{color:var(--redt);font-size:24px}
+.bk{min-height:48px;border:0;border-radius:24px;background:var(--yel);color:#14201a;font-weight:900;padding:0 22px}.hd .bk{margin-bottom:14px}.ft{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.q{border-top:2px solid var(--line);padding:16px 0}.q{position:relative}.mk{position:absolute;inset:0;margin:auto;width:min(92%,440px);height:min(92%,440px);pointer-events:none;fill:none;stroke-width:9;stroke-linecap:round;animation:mk .3s ease-out}.maru{stroke:#ff5c93;opacity:.34}.batsu{stroke:#3d9be9;opacity:.32}@keyframes mk{from{opacity:0;transform:scale(1.15)}}
+.res .good{color:#c01038;font-size:24px}
 .q p{margin:0 0 10px;white-space:pre-line}.src{color:var(--redt);font-weight:700;font-size:14px}
 .o{display:flex;gap:10px;width:100%;text-align:left;border:2px solid var(--line);border-radius:10px;background:none;padding:10px 12px;margin:7px 0;min-height:44px}
-.o[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}.o.ok{border-color:var(--ok)}.o.ng{border-color:var(--redt)}.o b{flex:none}.o em{margin-left:auto;flex:none;font-style:normal;font-weight:900}
-.ok em{color:var(--ok)}.ng em{color:var(--redt)}
+.o[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}.o.ok{border-color:var(--ok)}.o.ng{border-color:#c01038}.o b{flex:none}.o em{margin-left:auto;flex:none;font-style:normal;font-weight:900}
+.ok em{color:var(--ok)}.ng em{color:#c01038}
 .go,.nx{min-height:46px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700;padding:0 22px}.go:disabled{opacity:.45}
 .res{background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:10px}.res strong{font-size:18px}
 .nv{display:flex;gap:10px;justify-content:space-between;margin-top:26px}
@@ -185,7 +185,7 @@ function person(p,a){cur=p;mode='p';document.body.classList.add('open');const i=
  <div class="pgw">${prog(p)}</div><button class="tl" data-g="">一覧へ戻る</button><div class="nv"><button class="nx" data-p="${P[(i+47)%48].slug}">前の人物</button><button class="nx" data-p="${P[(i+1)%48].slug}">次の人物</button></div></div>`;
  list()}
 function trend(){cur=null;mode='t';document.body.classList.add('open');const N=[...Array(14).keys()],s=[...P].sort((a,b)=>b.total-a.total||a.no-b.no);
- $('pane').innerHTML=`<div class="hd"><button id="back">一覧へ戻る</button><div class="cat">精神保健福祉士<b>専門科目</b></div><h2>14年の出題傾向</h2><p>第15〜28回・専門科目　合計の多い順。<b>赤い丸を押すと、その回の過去問を解けます。</b>黄色の縁の丸は、その回に2問出題されています。</p></div><div class="bd"><table class="tr"><thead><tr><th>人物</th>${N.map(j=>`<th>${j+15}</th>`).join('')}<th>計</th></tr></thead><tbody>${s.map(p=>`<tr><th><button data-p="${p.slug}">${esc(p.name)}</button></th>${p.h.map((k,j)=>`<td>${k.length?`<button class="dot" data-g="q-${j+15}-${p.slug}" aria-label="${esc(p.name)} 第${j+15}回の過去問${k.length}問を開く"><i class="${k.length>1?'d':''}"></i></button>`:''}</td>`).join('')}<td>${p.total}</td></tr>`).join('')}</tbody><tfoot><tr><th>出題された人数</th>${N.map(j=>`<td>${P.filter(p=>p.h[j].length).length}</td>`).join('')}<td></td></tr></tfoot></table></div>`;list()}
+ $('pane').innerHTML=`<div class="hd"><button id="back">一覧へ戻る</button><div class="cat">精神保健福祉士<b>専門科目</b></div><h2>14年の出題傾向</h2><p>第15〜28回・専門科目　合計の多い順。<b>緑の丸を押すと、その回の過去問を解けます。</b>黄色の縁の丸は、その回に2問出題されています。</p></div><div class="bd"><table class="tr"><thead><tr><th>人物</th>${N.map(j=>`<th>${j+15}</th>`).join('')}<th>計</th></tr></thead><tbody>${s.map(p=>`<tr><th><button data-p="${p.slug}">${esc(p.name)}</button></th>${p.h.map((k,j)=>`<td>${k.length?`<button class="dot" data-g="q-${j+15}-${p.slug}" aria-label="${esc(p.name)} 第${j+15}回の過去問${k.length}問を開く"><i class="${k.length>1?'d':''}"></i></button>`:''}</td>`).join('')}<td>${p.total}</td></tr>`).join('')}</tbody><tfoot><tr><th>出題された人数</th>${N.map(j=>`<td>${P.filter(p=>p.h[j].length).length}</td>`).join('')}<td></td></tr></tfoot></table></div>`;list()}
 function past(p,n){cur=null;mode='g';document.body.classList.add('open');
  $('pane').innerHTML=`<div class="hd"><button class="bk" data-g="trend">出題傾向の一覧表に戻る</button><div class="cat">精神保健福祉士<b>専門科目</b></div><h2>第${n}回の過去問</h2><p>${esc(p.name)}が登場する問題　${p.h[n-15].length}問</p></div><div class="bd">${p.h[n-15].map(k=>card(Q.find(q=>q.id===`se${n}-${k}`))).join('')}<div class="ft"><button class="bk" data-g="trend">出題傾向の一覧表に戻る</button><button class="nx" data-p="${p.slug}">この人物の歌とポイントを見る</button></div></div>`;list()}
 const find=id=>Q.find(q=>q.id===id)||own(P[id.slice(1)-1]);
