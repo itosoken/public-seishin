@@ -87,7 +87,9 @@ mark{background:var(--yel);color:#1d0f13;font-weight:700;padding:0 .15em;border-
 .pt ol.ls{list-style:none;padding:0;counter-reset:n}.pt ol.ls li{counter-increment:n;position:relative;padding-left:40px;min-height:28px}.pt ol.ls li::before{content:counter(n);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:900;font-size:15px}.pt ol{margin:0}
 #s1,#s2,#s3{scroll-margin-top:12px}@media(max-width:600px){.bd .lf li{grid-template-columns:minmax(0,1fr);gap:0}.pt{padding-inline:14px}.bd .pt h3:first-child{margin-inline:-14px;padding-inline:14px}}
 .bk{min-height:48px;border:0;border-radius:24px;background:var(--yel);color:#1d0f13;font-weight:900;padding:0 22px}.hd .bk{margin-bottom:14px}.ft{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.q{border-top:2px solid var(--line);padding:16px 0}.q p{margin:0 0 10px;white-space:pre-line}.src{color:var(--redt);font-weight:700;font-size:14px}
+.q{border-top:2px solid var(--line);padding:16px 0}.q{position:relative}.mk{position:absolute;inset:0;margin:auto;width:min(92%,440px);height:min(92%,440px);pointer-events:none;fill:none;stroke-width:9;stroke-linecap:round;animation:mk .3s ease-out}.maru{stroke:light-dark(#ff5c93,#ff7fab);opacity:.34}.batsu{stroke:light-dark(#3d9be9,#6db8f7);opacity:.32}@keyframes mk{from{opacity:0;transform:scale(1.15)}}
+.res .good{color:var(--redt);font-size:24px}
+.q p{margin:0 0 10px;white-space:pre-line}.src{color:var(--redt);font-weight:700;font-size:14px}
 .o{display:flex;gap:10px;width:100%;text-align:left;border:2px solid var(--line);border-radius:10px;background:none;padding:10px 12px;margin:7px 0;min-height:44px}
 .o[aria-pressed=true]{border-color:var(--ink);background:var(--soft)}.o.ok{border-color:var(--ok)}.o.ng{border-color:var(--redt)}.o b{flex:none}.o em{margin-left:auto;flex:none;font-style:normal;font-weight:900}
 .ok em{color:var(--ok)}.ng em{color:var(--redt)}
@@ -211,7 +213,7 @@ document.addEventListener('click',e=>{let b=e.target.closest('button');
  if(b===g){if(c.dataset.done){delete c.dataset.done;c.outerHTML=card(q);return}
   c.dataset.done=1;const s=os.filter(o=>o.getAttribute('aria-pressed')==='true').map(o=>+o.dataset.o),ok=s.join()===q.a.join();if(ok){mark(q.id);c.querySelector('.src').textContent=q.src+'　正解済み';list();if(cur)for(const e of document.querySelectorAll('.pgw'))e.innerHTML=prog(cur)}
   os.forEach(o=>{const n=+o.dataset.o,t=q.a.includes(n);if(t||s.includes(n)){o.classList.add(t?'ok':'ng');o.insertAdjacentHTML('beforeend',`<em>${t?'正答':'誤り'}</em>`)}});
-  const r=c.querySelector('.res');r.hidden=false;r.innerHTML=`<strong>${ok?'正解です':'もう一度確認しましょう'}</strong><br>正答 ${q.a.join('・')}<br>${esc(q.e)}`;g.textContent='もう一度解く'}});
+  const r=c.querySelector('.res');r.hidden=false;r.innerHTML=`<strong class="${ok?'good':''}">${ok?'正解です':'もう一度確認しましょう'}</strong><br>正答 ${q.a.join('・')}<br>${esc(q.e)}`;c.insertAdjacentHTML('afterbegin',`<svg class="mk ${ok?'maru':'batsu'}" viewBox="0 0 100 100" aria-hidden="true">${ok?'<circle cx="50" cy="50" r="43"/>':'<path d="M12 12L88 88M88 12L12 88"/>'}</svg>`);g.textContent='もう一度解く'}});
 addEventListener('claude:export',e=>e.detail.setRows('#list',P.map(p=>({番号:p.no,名前:p.name,キーワード:p.kw,出題合計:p.total,歌:song(p)?page(song(p)):'未登録'}))));
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({q:$('q').value,f,d:[...document.querySelectorAll('#rows input')].map(i=>[i.id,i.value])}));
 let draft=[];const start=d=>{if(d?.q!=null){$('q').value=d.q;f=d.f||0;draft=d.d||[]}route()};
