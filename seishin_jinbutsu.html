@@ -43,10 +43,10 @@ main{display:grid;grid-template-columns:minmax(0,1fr);gap:28px;padding-bottom:48
 .pl{width:36px;height:36px;border-radius:50%;background:var(--red);display:grid;place-items:center}.pl svg{width:16px;fill:#fff}
 .pl.no{background:none;border:2px dashed var(--line)}.pl.no svg{fill:var(--sub)}
 #board{border:3px solid #f2a7b5;background:light-dark(#fff5f7,#2a1118);border-radius:16px;padding:14px 18px;margin:0 0 22px}.bh{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 18px}.bh h2{font-size:20px}.bh p{margin:0}.big2{font-weight:900;font-size:20px}.big2 b{font-size:40px;line-height:1;color:var(--redt);font-variant-numeric:tabular-nums}.bq{color:var(--sub);font-weight:700}
-.ptl{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:5px;margin:10px 0}.ptl span{aspect-ratio:1;line-height:1;overflow:visible;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:clamp(11px,1.1vw,14px);font-weight:700;color:var(--sub);background:var(--bg)}.ptl .half{border-color:var(--red);color:var(--redt)}.ptl .on{border:0;background:none}.ptl svg{width:118%;height:118%;margin:-9%}
+.ptl{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:5px;margin:10px 0}.ptl button{padding:0;min-width:0;min-height:0;cursor:pointer;aspect-ratio:1;line-height:1;overflow:visible;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:clamp(11px,1.1vw,14px);font-weight:700;color:var(--sub);background:var(--bg)}.ptl button:hover{background:var(--yel);color:#1d0f13}.ptl [aria-current=true]{outline:3px solid var(--red);outline-offset:1px}.ptl .half{border-color:var(--red);color:var(--redt)}.ptl .on,.ptl .on:hover{border:0;background:none;outline:0}.ptl button:focus-visible{outline:3px solid #0b57d0;outline-offset:1px}.ptl svg{width:118%;height:118%;margin:-9%}
 .lt{margin:0;color:var(--sub);font-size:15px}.lms{margin:0;font-weight:700}.lms b,.cl b{display:inline-block;margin-right:10px;padding:0 14px;border-radius:20px;background:#b34700;color:#fff}.lms.ok2 b{background:#0b6b4f}
 #rst{border:0;background:none;color:var(--sub);text-decoration:underline;font-size:14px;min-height:44px;padding:0}
-@media(max-width:700px){.ptl{grid-template-columns:repeat(12,minmax(0,1fr))}#board{padding:12px 14px}}
+@media(max-width:899px){.ptl{grid-template-columns:repeat(12,minmax(0,1fr))}}@media(max-width:600px){.ptl{grid-template-columns:repeat(8,minmax(0,1fr));gap:7px}.ptl button{font-size:15px}}@media(max-width:700px){#board{padding:12px 14px}}
 #list .g{grid-column:2;font-size:13px;font-weight:700;color:var(--sub);display:flex;align-items:center;gap:8px}.g i{flex:0 1 90px;height:7px;border-radius:4px;background:var(--line);overflow:hidden}.g u{display:block;height:100%;background:var(--red)}#list .g.on{color:var(--redt)}#list [aria-current=true] .g{color:#1d0f13}
 #list .st{grid-column:3;grid-row:1/4;width:72px;height:72px;margin:-4px 0}.st svg{display:block;width:100%;height:100%}
 .pgw{margin:0 0 14px}.pg{margin:0;background:var(--soft);border-radius:10px;padding:10px 14px}.pg b{margin-right:12px}.cl{display:flex;align-items:center;gap:14px;background:var(--soft);border-radius:14px;padding:10px 16px}.cl svg{width:96px;height:96px;flex:none}.cl p{margin:0;font-weight:700}.cl b{background:#0b6b4f}
@@ -161,7 +161,7 @@ let f=0,cur=null,mode='';
 let armed=false;
 function board(){const n=P.filter(clr).length,q=IDS.filter(i=>store[i]).length,all=n===P.length;
  $('board').innerHTML=`<div class="bh"><h2>クリアした人物</h2><p class="big2"><b>${n}</b> / ${P.length}人</p><p class="bq">正解した問題 ${q} / ${IDS.length}問</p></div>
- <div class="ptl" aria-hidden="true">${P.map(p=>`<span class="${clr(p)?'on':got(p)?'half':''}">${clr(p)?HANA2(p.no):p.no}</span>`).join('')}</div>
+ <p class="lt">番号を押すと、その人物のページが開きます。</p><div class="ptl">${P.map(p=>`<button data-p="${p.slug}" data-n title="${esc(p.name)}" aria-label="${p.no} ${esc(p.name)}${clr(p)?'　クリア':''}" aria-current="${p===cur}" class="${clr(p)?'on':got(p)?'half':''}">${clr(p)?HANA2(p.no):p.no}</button>`).join('')}</div>
  ${LMS.on?(LMS.done?'<p class="lms ok2"><b>合格</b>learningBOXに「合格」として記録されました。</p>':'<p class="lms"><b>学習中</b>48人全員に「クリア」が付くと合格です。</p>')
   :all?'<p class="lms ok2"><b>全員クリア</b>48人すべての問題に正解しました。</p>':'<p class="lt">すべての問題に正解した人物に「クリア」の桜が咲きます。</p>'}
  ${!LMS.on&&q?`<button id="rst">${armed?'本当に消す（元に戻せません）':'記録をすべて消す'}</button>`:''}`}
@@ -206,7 +206,7 @@ document.addEventListener('click',e=>{let b=e.target.closest('button');
  if(b.dataset.j){$(b.dataset.j).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
  if(b.id==='rst'){if(!armed){armed=true;board();return}armed=false;store={};try{localStorage.removeItem(KEY)}catch{}route();return}
  if(b.dataset.g!=null){if(b.classList.contains('dot'))ty=innerWidth<900?scrollY:$('pane').scrollTop;go(b.dataset.g);return}
- if(b.dataset.p){go(b.dataset.p);return}
+ if(b.dataset.p){const n='n' in b.dataset;go(b.dataset.p);if(n&&innerWidth>=900)document.querySelector('main').scrollIntoView({block:'start'});return}
  if(b.id==='back'){go('');return}
  const c=b.closest('.q');if(!c)return;const q=find(c.dataset.q),os=[...c.querySelectorAll('.o')],g=c.querySelector('.go');
  if(b.dataset.o&&!c.dataset.done){if(q.a.length===1)os.forEach(o=>o.setAttribute('aria-pressed',o===b));else b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');g.disabled=os.filter(o=>o.getAttribute('aria-pressed')==='true').length!==q.a.length}
