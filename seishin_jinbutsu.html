@@ -206,7 +206,7 @@ document.addEventListener('click',e=>{let b=e.target.closest('button');
  if(b.dataset.j){$(b.dataset.j).scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});return}
  if(b.id==='rst'){if(!armed){armed=true;board();return}armed=false;store={};try{localStorage.removeItem(KEY)}catch{}route();return}
  if(b.dataset.g!=null){if(b.classList.contains('dot'))ty=innerWidth<900?scrollY:$('pane').scrollTop;go(b.dataset.g);return}
- if(b.dataset.p){play=true;go(b.dataset.p);return}
+ if(b.dataset.p){go(b.dataset.p);return}
  if(b.id==='back'){go('');return}
  const c=b.closest('.q');if(!c)return;const q=find(c.dataset.q),os=[...c.querySelectorAll('.o')],g=c.querySelector('.go');
  if(b.dataset.o&&!c.dataset.done){if(q.a.length===1)os.forEach(o=>o.setAttribute('aria-pressed',o===b));else b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');g.disabled=os.filter(o=>o.getAttribute('aria-pressed')==='true').length!==q.a.length}
